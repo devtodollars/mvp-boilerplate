@@ -107,8 +107,9 @@ Deno.serve(async (req) => {
       );
     }
   } else {
+    // Acknowledge events we do not handle so Stripe does not retry them.
     return new Response(`Unsupported event type: ${event.type}`, {
-      status: 400,
+      status: 200,
     });
   }
   return new Response(JSON.stringify({ received: true }));

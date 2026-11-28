@@ -362,14 +362,14 @@ const insertCheckoutSession = async (
     created: toDateTime(checkoutSession.created).toISOString(),
   };
 
-  const { error: insertError } = await supabase
+  const { error: upsertError } = await supabase
     .from("checkout_sessions")
-    .insert(sessionData);
-  if (insertError) {
-    throw new Error(`Checkout session insert failed: ${insertError.message}`);
+    .upsert(sessionData);
+  if (upsertError) {
+    throw new Error(`Checkout session upsert failed: ${upsertError.message}`);
   }
   console.log(
-    `Inserted checkout session [${checkoutSession.id}] for user [${uuid}]`,
+    `Upserted checkout session [${checkoutSession.id}] for user [${uuid}]`,
   );
 };
 
